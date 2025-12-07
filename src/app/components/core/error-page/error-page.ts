@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-error-page',
@@ -7,5 +8,11 @@ import { Component } from '@angular/core';
   styleUrl: './error-page.scss',
 })
 export class ErrorPage {
+  private readonly router: Router = inject(Router);
+  ngOnInit() {
+    setTimeout(() => {
+      this.router.navigateByUrl('/home');
+    }, 3000);
+  }
 
 }

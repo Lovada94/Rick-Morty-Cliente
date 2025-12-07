@@ -1,0 +1,12 @@
+img:hover {
+  cursor: pointer;
+  transition: 1s;
+  border: 5px solid var(--bs-primary);
+  transform: scale(105%);
+}
+
+img {
+  transition: .7s;
+  border-radius: 10px;
+  border: 5px solid transparent;
+}

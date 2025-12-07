@@ -1,9 +1,16 @@
 .card:hover {
   border-color: blueviolet;
   cursor: pointer;
-  transition: .5s;
+  transition: .8s;
+  border-width: 3px;
 }
 
 .card {
-  transition: .5s;
+  transition: .8s;
+  border-color: lightgrey;
+  border-width: 3px;
+}
+
+img {
+  border-radius: 0 !important;
 }
