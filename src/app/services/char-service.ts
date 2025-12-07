@@ -15,6 +15,10 @@ export class CharService {
     return this.http.get<ApiResponseRickMorty>(this.baseUrl);
   }
 
+  getCharactersByPage(page: number): Observable<ApiResponseRickMorty> {
+    return this.http.get<ApiResponseRickMorty>(this.baseUrl+'?page='+page);
+  }
+
   getCharacter(id:number): Observable<CharatcerRM> {
     return this.http.get<CharatcerRM>(this.baseUrl+id);
   }

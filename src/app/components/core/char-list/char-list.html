@@ -2,7 +2,17 @@
   <div class="container">
     <div class="row">
       <div class="col-md-12 my-3">
-        <h2 class="text-center">El número total de personajes en esta API es de {{ apiData.info.count }}</h2>
+        <h3 class="text-center">El número total de personajes en esta API es de {{ apiData.info.count }}</h3>
+      </div>
+      <div class="col-12 d-flex justify-content-center">
+        <ngb-pagination (pageChange)="loadCharacters($event)"
+                        [collectionSize]="apiData.info.count"
+                        [(page)]="currentPage"
+                        [pageSize]="20"
+                        [boundaryLinks]="true"
+                        [rotate]="true"
+                        [maxSize]="5">
+        </ngb-pagination>
       </div>
       @for (char of apiData.results; track char.id) {
         <div class="my-2 col-12 col-sm-6 col-md-4 col-lg-3" [routerLink]="'/char/detail/'+char.id">
@@ -10,15 +20,37 @@
             <div class="card-header bg-primary-subtle py-2 px-1">
               <div class="card-title text-center"><h4 class="text-primary">{{ char.name }}</h4></div>
             </div>
+            @if (char.image) {
             <img [src]="char.image" [alt]="char.name" class="card-img-top">
+            } @else {
+              <img src="/images/sin_imagen.png" [alt]="char.name" class="card-img-top">
+            }
             <div class="card-footer">
               {{ char.created | date: 'longDate' }}
             </div>
           </div>
         </div>
       }
+      <div class="col-12 d-flex justify-content-center mt-4">
+        <ngb-pagination (pageChange)="loadCharacters($event)"
+                        [collectionSize]="apiData.info.count"
+                        [(page)]="currentPage"
+                        [pageSize]="20"
+                        [boundaryLinks]="true"
+                        [rotate]="true"
+                        [maxSize]="5">
+        </ngb-pagination>
+      </div>
     </div>
   </div>
+  @if (show) {
+    <ngb-toast
+      [className]="'toast-container bottom-0 end-0 position-fixed p-2 ' + color"
+      [autohide]="true"
+      [delay]="2000">
+      {{ messageToast }}
+    </ngb-toast>
+  }
 } @else {
   <div>
     <div class="loading-container">

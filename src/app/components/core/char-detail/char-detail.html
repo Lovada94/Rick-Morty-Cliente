@@ -3,7 +3,11 @@
     <div class="col-10">
       <div class="card shadow">
         <div class="card-header bg-primary-subtle py-2 px-1">
-          <div class="card-title text-center"><h2 class="text-primary">{{ char.name }}</h2></div>
+          <div class="card-title d-flex justify-content-between">
+            <button class="btn btn-outline-primary" (click)="changeId(-1)">Prev</button>
+            <h2 class="text-primary">{{ char.name }}</h2>
+            <button class="btn btn-outline-primary" (click)="changeId(1)">Next</button>
+          </div>
         </div>
         <div class="row">
           <div class="col-md-4">
@@ -48,3 +52,11 @@
     </div>
   </div>
 </div>
+@if (show) {
+  <ngb-toast
+    [className]="'toast-container bottom-0 end-0 position-fixed p-2 ' + color"
+    [autohide]="true"
+    [delay]="2000">
+    {{ messageToast }}
+  </ngb-toast>
+}
